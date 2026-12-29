@@ -72,6 +72,12 @@ def unduh(percobaan=4, jeda=120):
             time.sleep(jeda)
 
 
+def terbaru(hasil):
+    """Harga terakhir per id komoditas, dibaca langsung oleh aplikasi lain."""
+    tanggal = max(hasil)
+    return {"tanggal": tanggal, "harga": {str(b[0]): b[3] for b in hasil[tanggal]}}
+
+
 def main():
     hasil = olah(unduh())
     folder = ROOT / "data"
@@ -81,6 +87,8 @@ def main():
             tulis = csv.writer(f, lineterminator="\n")
             tulis.writerow(["id", "komoditas", "satuan", "harga"])
             tulis.writerows(baris)
+    (ROOT / "terbaru.json").write_text(json.dumps(terbaru(hasil), indent=1) + "\n",
+                                       encoding="utf-8", newline="\n")
     riwayat = []
     for berkas in sorted(folder.glob("*.csv"))[-30:]:
         with open(berkas, encoding="utf-8", newline="") as f:

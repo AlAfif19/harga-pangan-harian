@@ -63,6 +63,8 @@ xychart-beta
 
 Kolom CSV: `id`, `komoditas`, `satuan`, `harga` (rupiah).
 
+[`terbaru.json`](terbaru.json) berisi harga terakhir per `id` komoditas. Berkas ini dipakai oleh [Dapur Hemat](https://github.com/AlAfif19/dapur-hemat).
+
 ## Menjalankan sendiri
 
 Cukup Python 3, tanpa dependensi tambahan.

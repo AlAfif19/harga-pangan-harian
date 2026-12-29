@@ -2,7 +2,7 @@ import io
 import unittest
 from unittest.mock import patch
 
-from ambil import olah, ringkasan, unduh
+from ambil import olah, ringkasan, terbaru, unduh
 
 
 def respons(today=13797):
@@ -16,6 +16,9 @@ class TestAmbil(unittest.TestCase):
         self.assertEqual(olah(respons()), {
             "2027-01-01": [(28, "Beras Medium", "kg", 13797)],
             "2026-12-31": [(28, "Beras Medium", "kg", 13816)]})
+
+    def test_terbaru_memakai_tanggal_terakhir(self):
+        self.assertEqual(terbaru(olah(respons())), {"tanggal": "2027-01-01", "harga": {"28": 13797}})
 
     def test_tolak_data_kosong_atau_gagal(self):
         for buruk in (respons(0), respons(None), {"status": "error"}):
