@@ -7,7 +7,7 @@ Arsip harga pangan rata-rata nasional tingkat konsumen di Indonesia, satu berkas
 
 ## Cara kerja
 
-GitHub Actions menjalankan `ambil.py` setiap hari sekitar pukul 20.17 WIB, lalu menyimpan hasilnya. **Commit berawalan `data:` dibuat otomatis**, hanya bila ada data baru. Harga hari sebelumnya ikut diperbarui bila sumbernya merevisi.
+`harian.cmd` mengambil data lewat `ambil.py`, lalu membuat commit dan push. Skrip ini dijalankan dari komputer di Indonesia karena server sumber tidak bisa dihubungi dari runner GitHub Actions. GitHub Actions hanya menjalankan tes. **Commit berawalan `data:` dibuat otomatis**, hanya bila ada data baru. Harga hari sebelumnya ikut diperbarui bila sumbernya merevisi.
 
 Kolom CSV: `id`, `komoditas`, `satuan`, `harga` (rupiah).
 
