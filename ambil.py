@@ -1,6 +1,7 @@
 """Ambil harga pangan harian Bapanas, simpan ke data/, perbarui README."""
 import csv
 import json
+import time
 import urllib.request
 from pathlib import Path
 
@@ -58,10 +59,21 @@ def ringkasan(riwayat):
     return "\n".join(baris)
 
 
-def main():
+def unduh(percobaan=4, jeda=120):
     minta = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(minta, timeout=60) as r:
-        hasil = olah(json.load(r))
+    for sisa in range(percobaan - 1, -1, -1):
+        try:
+            with urllib.request.urlopen(minta, timeout=60) as r:
+                return json.load(r)
+        except OSError as e:  # termasuk URLError dan TimeoutError
+            if not sisa:
+                raise
+            print(f"Gagal ({e}), coba lagi dalam {jeda} detik", flush=True)
+            time.sleep(jeda)
+
+
+def main():
+    hasil = olah(unduh())
     folder = ROOT / "data"
     folder.mkdir(exist_ok=True)
     for tanggal, baris in hasil.items():

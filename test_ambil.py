@@ -1,6 +1,8 @@
+import io
 import unittest
+from unittest.mock import patch
 
-from ambil import olah, ringkasan
+from ambil import olah, ringkasan, unduh
 
 
 def respons(today=13797):
@@ -19,6 +21,15 @@ class TestAmbil(unittest.TestCase):
         for buruk in (respons(0), respons(None), {"status": "error"}):
             with self.assertRaises(ValueError):
                 olah(buruk)
+
+    @patch("builtins.print")
+    @patch("ambil.urllib.request.urlopen")
+    def test_unduh_mencoba_ulang(self, buka, _):
+        buka.side_effect = [TimeoutError(), io.BytesIO(b'{"a": 1}')]
+        self.assertEqual(unduh(jeda=0), {"a": 1})
+        buka.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            unduh(percobaan=2, jeda=0)
 
     def test_ringkasan(self):
         teks = ringkasan([("2026-12-31", {"Beras Medium": ("kg", 10000)}),
